@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Management, in episodes: a TOPCIT reviewer by CERTi3.14</title>
+  <meta name="description" content="An animated, interactive TOPCIT reviewer for Data Management, made by CERTi3.14 at Saint Louis University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#episodes">Skip to episodes</a>
+
+  <header class="masthead wrap">
+    <a class="brand" href="index.html">CERTi3.14</a>
+    <nav aria-label="Main">
+      <a href="#episodes">Episodes</a>
+      <a href="#how">How to study</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1 class="hero-title"><span class="stretch">Data Management,</span> <span>in episodes.</span></h1>
+      <div class="hero-copy">
+        <p class="lede">A TOPCIT reviewer you watch, play and then prove. Two small robots, T1 and T2, act out every concept, and you get to break the database yourself before the exam does it to you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="episode.html?id=2-4">Start with Database operations</a>
+          <a class="btn btn-quiet" href="#episodes">All five episodes</a>
+        </div>
+      </div>
+
+      <figure class="strip" aria-label="Storyboard: T1 and T2 both read A, and one update is lost">
+        <div class="panel"><div class="panel-art" data-art="read"></div><figcaption>Both read A = 100</figcaption></div>
+        <div class="panel"><div class="panel-art" data-art="t1write"></div><figcaption>T1 writes 150</figcaption></div>
+        <div class="panel"><div class="panel-art" data-art="t2write"></div><figcaption>T2 writes 70 from its old copy</figcaption></div>
+        <div class="panel"><div class="panel-art" data-art="lost"></div><figcaption>Where did +50 go?</figcaption></div>
+        <p class="margin-note">this is a lost update, 2.4 #20</p>
+      </figure>
+    </section>
+
+    <section id="episodes" class="episodes wrap" aria-labelledby="ep-h">
+      <h2 id="ep-h">The episodes</h2>
+      <p class="section-lede">Same sections as the written reviewer. Each one has short animated scenes, then 20 practice items in the four TOPCIT styles.</p>
+      <ol class="ep-list" id="ep-list"></ol>
+    </section>
+
+    <section id="how" class="how wrap" aria-labelledby="how-h">
+      <h2 id="how-h">How to study with this</h2>
+      <ol class="how-steps">
+        <li><h3>Watch</h3><p>Each scene is one short clip with captions that name the concept as it happens. Read the takeaway under it out loud.</p></li>
+        <li><h3>Play</h3><p>Use the simulator to step through a schedule one action at a time. Predict the next value before you press the button.</p></li>
+        <li><h3>Prove</h3><p>Answer the 20 items without peeking. Your results stay on this device, so you can come back and retry only the ones you missed.</p></li>
+      </ol>
+      <dl class="legend">
+        <div><dt>MC</dt><dd>Multiple choice</dd></div>
+        <div><dt>ID</dt><dd>Identification, type the term</dd></div>
+        <div><dt>SIT</dt><dd>Situational, write then compare</dd></div>
+        <div><dt>IBT</dt><dd>Performance task, like the exam simulation</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Made by CERTi3.14: Rhea Banawe, Carl Anslly Dampil, Shaniel Gail Gonzales and Anica Reign Gutierrez. 9663 IT 30, Saint Louis University, for Mrs. Rona Domantay.</p>
+    <p>Animated scenes generated with Gemini. Sources are listed in the written reviewer.</p>
+  </footer>
+
+  <script src="data/episodes.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

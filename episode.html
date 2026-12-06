@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode: CERTi3.14 TOPCIT reviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="episode">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead wrap">
+    <a class="brand" href="index.html">CERTi3.14</a>
+    <nav aria-label="Episode sections" id="ep-nav">
+      <a href="#watch">Watch</a>
+      <a href="#play" data-needs="simulator">Play</a>
+      <a href="#prove">Prove</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="ep-head" id="ep-head"></header>
+
+    <section id="watch" class="block" aria-labelledby="watch-h">
+      <h2 id="watch-h">Watch</h2>
+      <div class="watch">
+        <ol class="scene-index" id="scene-index" aria-label="Scenes"></ol>
+        <div class="scene-stage" id="scene-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="play" class="block" aria-labelledby="play-h" hidden>
+      <h2 id="play-h">Play: the concurrency simulator</h2>
+      <p class="block-lede">Pick a schedule, then press <kbd>Next step</kbd> or your right-arrow key. Guess the value of A before each write.</p>
+      <div id="sim"></div>
+    </section>
+
+    <section id="prove" class="block" aria-labelledby="prove-h">
+      <h2 id="prove-h">Prove</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p><a href="index.html">All episodes</a></p>
+  </footer>
+
+  <script src="data/episodes.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/episode.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
