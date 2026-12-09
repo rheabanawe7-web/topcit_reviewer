@@ -1,7 +1,7 @@
 /* Episode page: header + the Watch section (scenes). */
 (function () {
   const params = new URLSearchParams(location.search);
-  const ep = window.EPISODES.find(function (e) { return e.id === params.get("id"); }) || window.EPISODES[3];
+  const ep = window.EPISODES.find(function (e) { return e.id === params.get("id"); }) || window.EPISODES[0];
   window.CURRENT_EP = ep;
   document.title = ep.number + " " + ep.title + ": CERTi3.14 TOPCIT reviewer";
 
@@ -18,9 +18,8 @@
       (next ? '<a href="episode.html?id=' + next.id + '">Next: ' + next.number + " " + next.title + "</a>" : "") +
     "</nav>";
 
-  if (ep.simulator) {
-    document.getElementById("play").hidden = false;
-  } else {
+  const sim = window.SIMS && window.SIMS[ep.id];
+  if (!sim) {
     const p = document.querySelector('[data-needs="simulator"]');
     if (p) p.remove();
   }
@@ -37,30 +36,53 @@
     return "media/" + ep.id + "/scene-" + String(i + 1).padStart(2, "0") + ".mp4";
   }
 
-  const practice = document.getElementById("practice");
-  const practiceBtn = document.getElementById("practice-btn");
   const heading = document.getElementById("watch-h");
-  practiceBtn.querySelector("span:last-child").textContent = "Questions" + (ep.questions.length ? " (" + ep.questions.length + ")" : "");
+  const panels = {
+    practice: { el: document.getElementById("practice"), btn: document.getElementById("practice-btn"), heading: "Practice" },
+    simulator: { el: document.getElementById("simulator"), btn: document.getElementById("sim-btn"), heading: "Simulator" }
+  };
+  panels.practice.btn.querySelector("span:last-child").textContent = "Questions" + (ep.questions.length ? " (" + ep.questions.length + ")" : "");
 
-  // Show either a scene or the practice questions in the main area.
-  function showPractice(scroll) {
-    stage.hidden = true; practice.hidden = false;
-    heading.textContent = "Practice";
+  let simMounted = false;
+  if (sim) {
+    document.getElementById("sim-item").hidden = false;
+    panels.simulator.btn.querySelector("span:last-child").textContent = sim.title;
+    document.getElementById("sim-title").textContent = sim.title;
+    document.getElementById("sim-intro").textContent = sim.intro;
+  }
+
+  function hideAll() {
+    stage.hidden = true;
+    Object.keys(panels).forEach(function (k) { panels[k].el.hidden = true; panels[k].btn.setAttribute("aria-current", "false"); });
     index.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-current", "false"); });
-    practiceBtn.setAttribute("aria-current", "true");
+  }
+
+  // Show the simulator or the practice questions in the main area.
+  function showPanel(name, scroll) {
+    if (name === "simulator" && !sim) return;
+    hideAll();
+    const p = panels[name];
+    p.el.hidden = false; p.btn.setAttribute("aria-current", "true");
+    heading.textContent = p.heading;
     stage.querySelectorAll("video").forEach(function (v) { v.pause(); });
-    if (location.hash !== "#practice") history.replaceState(null, "", "#practice");
+    if (name === "simulator" && !simMounted) { sim.mount(document.getElementById("sim")); simMounted = true; }
+    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
     if (scroll) document.getElementById("watch").scrollIntoView({ behavior: "smooth" });
   }
-  practiceBtn.addEventListener("click", function () { showPractice(false); });
-  window.addEventListener("hashchange", function () { if (location.hash === "#practice") showPractice(true); });
+  window.showPanel = showPanel;
+  panels.practice.btn.addEventListener("click", function () { showPanel("practice"); });
+  panels.simulator.btn.addEventListener("click", function () { showPanel("simulator"); });
+  window.addEventListener("hashchange", function () {
+    const h = location.hash.slice(1);
+    if (panels[h]) showPanel(h, true);
+  });
 
   function render(i) {
     const scene = ep.scenes[i];
-    stage.hidden = false; practice.hidden = true;
+    hideAll();
+    stage.hidden = false;
     heading.textContent = "Watch";
-    practiceBtn.setAttribute("aria-current", "false");
-    if (location.hash === "#practice") history.replaceState(null, "", location.pathname + location.search);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     index.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-current", j === i ? "true" : "false"); });
 
     stage.innerHTML =
@@ -81,7 +103,7 @@
       '<details class="prompt-box" hidden><summary>Gemini prompt for this scene</summary><pre>' + escapeHtml(promptFor(scene)) + "</pre></details>" +
       '<div class="scene-nav">' +
         (i > 0 ? '<button class="btn btn-quiet" type="button" data-go="' + (i - 1) + '">Previous scene</button>' : "<span></span>") +
-        (i < ep.scenes.length - 1 ? '<button class="btn btn-primary" type="button" data-go="' + (i + 1) + '">Next scene</button>' : (ep.simulator ? '<a class="btn btn-primary" href="#play">On to the simulator</a>' : '<button class="btn btn-primary" type="button" data-practice>On to the questions</button>')) +
+        (i < ep.scenes.length - 1 ? '<button class="btn btn-primary" type="button" data-go="' + (i + 1) + '">Next scene</button>' : (sim ? '<button class="btn btn-primary" type="button" data-panel="simulator">On to the simulator</button>' : '<button class="btn btn-primary" type="button" data-panel="practice">On to the questions</button>')) +
       "</div>";
 
     const video = stage.querySelector("video");
@@ -102,8 +124,9 @@
       video.addEventListener("seeked", sync);
     }
     stage.querySelector("[data-copy]").addEventListener("click", function (e) { copy(promptFor(scene), e.target); });
-    const toPractice = stage.querySelector("[data-practice]");
-    if (toPractice) toPractice.addEventListener("click", function () { showPractice(true); practiceBtn.focus(); });
+    stage.querySelectorAll("[data-panel]").forEach(function (b) {
+      b.addEventListener("click", function () { showPanel(b.dataset.panel, true); panels[b.dataset.panel].btn.focus(); });
+    });
     stage.querySelectorAll("[data-go]").forEach(function (b) {
       b.addEventListener("click", function () { render(+b.dataset.go); index.querySelectorAll("button")[+b.dataset.go].focus(); });
     });
@@ -115,9 +138,9 @@
     li.querySelector("button").addEventListener("click", function () { render(i); });
     index.appendChild(li);
   });
-  const startInPractice = location.hash === "#practice";
+  const startPanel = location.hash.slice(1);
   render(0);
-  if (startInPractice) showPractice(false);
+  if (panels[startPanel]) showPanel(startPanel);
 
   function notesHtml(n) {
     if (!n) return "";

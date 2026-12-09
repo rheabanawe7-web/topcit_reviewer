@@ -16,7 +16,7 @@
     <a class="brand" href="index.html">CERTi3.14</a>
     <nav aria-label="Episode sections" id="ep-nav">
       <a href="#watch">Watch</a>
-      <a href="#play" data-needs="simulator">Play</a>
+      <a href="#simulator" data-needs="simulator">Simulator</a>
       <a href="#practice">Practice</a>
     </nav>
   </header>
@@ -31,21 +31,22 @@
           <ol class="scene-index" id="scene-index" aria-label="Scenes"></ol>
           <h3 class="side-h">Practice</h3>
           <ol class="scene-index" id="practice-index" aria-label="Practice">
+            <li id="sim-item" hidden><button type="button" id="sim-btn"><span class="si-num" aria-hidden="true">&#9654;</span><span>Simulator</span></button></li>
             <li><button type="button" id="practice-btn"><span class="si-num" aria-hidden="true">?</span><span>Questions</span></button></li>
           </ol>
         </nav>
         <div class="scene-stage" id="scene-stage" aria-live="polite"></div>
+        <div class="sim-panel" id="simulator" hidden>
+          <h3 class="panel-title" id="sim-title"></h3>
+          <p class="block-lede" id="sim-intro"></p>
+          <div id="sim"></div>
+        </div>
         <div class="practice-panel" id="practice" hidden>
           <div id="quiz"></div>
         </div>
       </div>
     </section>
 
-    <section id="play" class="block" aria-labelledby="play-h" hidden>
-      <h2 id="play-h">Play: the concurrency simulator</h2>
-      <p class="block-lede">Pick a schedule, then press <kbd>Next step</kbd> or your right-arrow key. Guess the value of A before each write.</p>
-      <div id="sim"></div>
-    </section>
 
   </main>
 
@@ -57,8 +58,13 @@
   <script src="data/notes.js"></script>
   <script src="js/bots.js"></script>
   <script src="js/progress.js"></script>
-  <script src="js/episode.js"></script>
+  <script src="js/sims.js"></script>
   <script src="js/sim.js"></script>
+  <script src="js/sim-keys.js"></script>
+  <script src="js/sim-normalize.js"></script>
+  <script src="js/sim-sql.js"></script>
+  <script src="js/sim-olap.js"></script>
+  <script src="js/episode.js"></script>
   <script src="js/quiz.js"></script>
 </body>
 </html>

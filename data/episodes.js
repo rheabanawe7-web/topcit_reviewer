@@ -323,7 +323,6 @@ window.EPISODES = [
         labels: [[0, "Disaster"], [2.5, "RPO: how far back you lose data"], [5, "RTO: how long until you're back up"]]
       }
     ],
-    simulator: true,
     questions: [
       { type: "MC", q: "Which ACID property guarantees that a transaction runs completely or not at all?",
         choices: ["Atomicity", "Consistency", "Isolation", "Durability"], answer: 0,
@@ -382,7 +381,7 @@ window.EPISODES = [
       { type: "MC", q: "Which metric defines the maximum acceptable amount of data loss, measured in time, after a disaster?",
         choices: ["RTO", "RPO", "MTBF", "SLA"], answer: 1,
         why: "RPO = Recovery Point Objective (how much data). RTO = Recovery Time Objective (how long you're down)." },
-      { type: "IBT", q: "Analyze this schedule (A = 100 at the start). Try it in the simulator above first.",
+      { type: "IBT", q: "Analyze this schedule (A = 100 at the start). Try it in the Simulator first (sidebar, under Practice).",
         table: [["Step", "T1", "T2"], ["1", "READ(A) → 100", ""], ["2", "", "READ(A) → 100"], ["3", "A = A + 50; WRITE(A)", ""], ["4", "", "A = A − 30; WRITE(A)"], ["5", "COMMIT", ""], ["6", "", "COMMIT"]],
         parts: ["What is the final value of A?", "What should it be?", "Name the anomaly.", "Propose a fix."],
         model: "a. 70. T2 overwrites T1's 150 with its own result.\nb. 120 (100 + 50 − 30).\nc. Lost update.\nd. Have each transaction take an exclusive lock on A before reading it (e.g. SELECT … FOR UPDATE under two-phase locking), or run at SERIALIZABLE. T2 then waits, reads 150, and writes 120.",

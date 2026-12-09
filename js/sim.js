@@ -1,7 +1,8 @@
 /* Concurrency simulator: step through a two-transaction schedule. */
-(function () {
-  const root = document.getElementById("sim");
-  if (!root || !window.CURRENT_EP || !window.CURRENT_EP.simulator) return;
+window.registerSim("2-4", {
+  title: "Concurrency simulator",
+  intro: "Pick a schedule, then press Next step (or your right-arrow key). Guess the value of A before each write.",
+  mount: function (root) {
   const C = window.Cast;
 
   // Each step: who acts, what they do, and the state AFTER the step.
@@ -91,6 +92,7 @@
   root.querySelector('[data-act="reset"]').addEventListener("click", function () { step = -1; draw(); });
   document.addEventListener("keydown", function (e) {
     if (e.target.closest("input, textarea")) return;
+    if (root.offsetParent === null) return; // simulator not on screen
     const r = root.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     if (e.key === "ArrowRight") root.querySelector('[data-act="next"]').click();
@@ -146,4 +148,5 @@
   }
 
   draw();
-})();
+  }
+});
