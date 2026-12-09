@@ -85,7 +85,7 @@
 
     card.innerHTML =
       '<header class="card-head"><span class="qtype qtype-' + q.type + '">' + q.type + "</span><span>Item " + (i + 1) + " of " + ep.questions.length + "</span></header>" +
-      '<p class="q">' + esc(q.q) + "</p>" + body + answer +
+      qHtml(q.q) + body + answer +
       '<div class="feedback" hidden></div>' +
       '<nav class="card-nav">' +
         '<button type="button" class="btn btn-quiet" data-nav="-1"' + (pos === 0 ? " disabled" : "") + ">Previous</button>" +
@@ -145,6 +145,13 @@
         });
       });
     }
+  }
+
+  // Text after a blank line in a question is shown as code (SQL, table definitions).
+  function qHtml(text) {
+    const cut = text.indexOf("\n\n");
+    if (cut === -1) return '<p class="q">' + esc(text) + "</p>";
+    return '<p class="q">' + esc(text.slice(0, cut)) + '</p><pre class="q-code"><code>' + esc(text.slice(cut + 2)) + "</code></pre>";
   }
 
   function norm(s) { return s.toLowerCase().replace(/[()\s.]+/g, " ").replace(/\s+/g, " ").trim(); }

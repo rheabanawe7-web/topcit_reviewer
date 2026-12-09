@@ -279,6 +279,7 @@ p + p { margin-top: .75em; }
 .qtype-SIT { background: var(--t2-soft); }
 .qtype-IBT { background: var(--marker); }
 .q { margin-top: 1rem; font-size: var(--step-2); font-family: var(--body); font-weight: 700; line-height: 1.35; max-width: 32em; }
+.q-code { margin: 1rem 0 0; padding: .9rem 1.1rem; background: var(--ink); color: #E8EEF5; border-radius: var(--r-small); overflow-x: auto; font-size: .9rem; line-height: 1.55; max-width: 40em; }
 .q-table { border-collapse: collapse; margin-top: 1.25rem; font-size: var(--step--1); }
 .q-table th, .q-table td { border: 1.5px solid var(--ink); padding: .4rem .7rem; text-align: left; }
 .q-table th { background: var(--paper); }
