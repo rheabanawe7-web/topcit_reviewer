@@ -121,7 +121,8 @@ window.EPISODES = [
         action: "A key made of two halves glued together, one teal and one orange. Some boxes are tied to both halves; one box is tied only to the teal half. The teal robot unties that box and carries it to a new, separate shelf.",
         labels: [[0, "A composite key: two halves working together"], [3, "One box hangs from only half the key: a partial dependency"], [5.5, "Move it to its own table"], [8, "Everything left depends on the whole key: 2NF"]] },
       { title: "3NF: no gossip through a middleman", takeaway: "EmployeeID → DepartmentID → DepartmentName is transitive. Move DepartmentName into a Department table.",
-        action: "Three robots stand in a line passing a small envelope from the first to the second to the third. A new shelf appears and the third robot steps out of the line to stand beside it, so the envelope only travels one step." }
+        action: "Three robots stand in a line passing a small envelope from the first to the second to the third. A new shelf appears and the third robot steps out of the line to stand beside it, so the envelope only travels one step.",
+        labels: [[0, "Key → A → B: the message goes through a middleman"], [3, "B depends on a non-key column: a transitive dependency"], [5.5, "Give B its own table, with A as its key"], [8, "Nothing but the key: Third Normal Form"]] }
     ],
     questions: [
       { type: "MC", q: "What is the main purpose of database design?",
