@@ -55,7 +55,8 @@
         "</div>" +
       "</div>" +
       '<div class="takeaway"><h3>Takeaway</h3><p>' + scene.takeaway + "</p></div>" +
-      '<details class="prompt-box"><summary>Gemini prompt for this scene</summary><pre>' + escapeHtml(promptFor(scene)) + "</pre></details>" +
+      notesHtml((window.NOTES && window.NOTES[ep.id] || [])[i]) +
+      '<details class="prompt-box" hidden><summary>Gemini prompt for this scene</summary><pre>' + escapeHtml(promptFor(scene)) + "</pre></details>" +
       '<div class="scene-nav">' +
         (i > 0 ? '<button class="btn btn-quiet" type="button" data-go="' + (i - 1) + '">Previous scene</button>' : "<span></span>") +
         (i < ep.scenes.length - 1 ? '<button class="btn btn-primary" type="button" data-go="' + (i + 1) + '">Next scene</button>' : '<a class="btn btn-primary" href="' + (ep.simulator ? "#play" : "#prove") + '">' + (ep.simulator ? "On to the simulator" : "On to the questions") + "</a>") +
@@ -64,7 +65,10 @@
     const video = stage.querySelector("video");
     const caption = stage.querySelector(".caption");
     const unfilmed = stage.querySelector(".unfilmed");
-    video.addEventListener("error", function () { video.hidden = true; unfilmed.hidden = false; }, { once: true });
+    video.addEventListener("error", function () {
+      video.hidden = true; unfilmed.hidden = false;
+      stage.querySelector(".prompt-box").hidden = false; // the prompt is only needed until the clip exists
+    }, { once: true });
     if (scene.labels) {
       const sync = function () {
         let text = "";
@@ -88,6 +92,30 @@
     index.appendChild(li);
   });
   render(0);
+
+  function notesHtml(n) {
+    if (!n) return "";
+    let h = '<section class="notes" aria-label="Study notes">';
+    h += '<div class="notes-main">' + (n.explain || []).map(function (p) { return "<p>" + p + "</p>"; }).join("");
+    if (n.example) {
+      h += '<div class="note-example"><h4>Example</h4><p>' + n.example.text + "</p>" +
+        (n.example.code ? "<pre><code>" + escapeHtml(n.example.code) + "</code></pre>" : "") + "</div>";
+    }
+    if (n.table) {
+      h += '<div class="note-table"><table><thead><tr>' + n.table[0].map(function (c) { return '<th scope="col">' + c + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + n.table.slice(1).map(function (r) {
+          return "<tr>" + r.map(function (c, k) { return k === 0 ? '<th scope="row">' + c + "</th>" : "<td>" + c + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+    h += "</div>";
+    h += '<aside class="notes-side">';
+    if (n.terms) {
+      h += '<div><h4>Key terms</h4><dl class="terms">' + n.terms.map(function (t) { return "<dt>" + t[0] + "</dt><dd>" + t[1] + "</dd>"; }).join("") + "</dl></div>";
+    }
+    if (n.trap) h += '<div class="trap"><h4>Exam trap</h4><p>' + n.trap + "</p></div>";
+    h += "</aside></section>";
+    return h;
+  }
 
   function copy(text, btn) {
     const done = function () { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = o; }, 1600); };

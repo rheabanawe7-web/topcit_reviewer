@@ -8,7 +8,8 @@ A static website with no build step: plain HTML, CSS and JavaScript. Vercel depl
 |---|---|
 | `index.html` | Home page with the episode list |
 | `episode.html` | One page that shows any episode (`episode.html?id=2-4`) |
-| `data/episodes.js` | **All the content.** Scenes, takeaways, Gemini prompts and questions |
+| `data/episodes.js` | Scenes, takeaways, Gemini prompts and questions |
+| `data/notes.js` | Study notes under each scene: explanation, example, table, key terms, exam trap |
 | `media/2-4/scene-01.mp4` … | The Gemini clips. File names must match the scene number |
 | `css/style.css` | All styling |
 | `js/` | Page logic (scenes, simulator, quiz, saved progress) |

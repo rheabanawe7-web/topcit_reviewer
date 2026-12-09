@@ -198,6 +198,28 @@ p + p { margin-top: .75em; }
 .takeaway { margin-top: 1.5rem; padding: 1.1rem 1.25rem; background: var(--sheet); border: var(--line) solid var(--ink); border-radius: var(--r-small); border-left-width: 10px; border-left-color: var(--t1); }
 .takeaway h3 { font-size: var(--step-0); margin-bottom: .35rem; }
 .takeaway p { font-size: var(--step-1); line-height: 1.5; max-width: 40em; }
+/* Study notes under each scene */
+.notes { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1.5px solid var(--rule); }
+.notes h4 { font: 750 var(--step-0)/1.2 var(--display); font-variation-settings: "wdth" 110; margin: 0 0 .5rem; }
+.notes-main > p { max-width: 38em; }
+.notes-main > p + p { margin-top: .9em; }
+.note-example { margin-top: 1.5rem; padding: 1rem 1.15rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r-small); }
+.note-example pre { margin: .85rem 0 0; padding: .85rem 1rem; background: var(--ink); color: #E8EEF5; border-radius: 4px; overflow-x: auto; font-size: .84rem; line-height: 1.55; }
+.note-table { margin-top: 1.5rem; overflow-x: auto; }
+.note-table table { width: 100%; border-collapse: collapse; font-size: var(--step--1); background: var(--sheet); }
+.note-table th, .note-table td { text-align: left; vertical-align: top; padding: .5rem .65rem; border-bottom: 1.5px solid var(--rule); }
+.note-table thead th { border-bottom: var(--line) solid var(--ink); background: var(--paper); }
+.note-table tbody th { font-weight: 700; }
+.notes-side { display: flex; flex-direction: column; gap: 1.5rem; }
+.terms { margin: 0; }
+.terms dt { font-weight: 700; margin-top: .75rem; }
+.terms dt:first-child { margin-top: 0; }
+.terms dd { margin: .1rem 0 0; color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
+.trap { padding: .9rem 1rem; background: var(--red-soft); border-left: 6px solid var(--red); border-radius: 4px; }
+.trap h4 { color: var(--red); }
+.trap p { font-size: var(--step--1); line-height: 1.55; }
+@media (max-width: 1100px) { .notes { grid-template-columns: 1fr; } }
+
 .prompt-box { margin-top: 1rem; }
 .prompt-box summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
 .prompt-box pre { white-space: pre-wrap; background: var(--sheet); border: 1.5px dashed var(--ink-2); border-radius: var(--r-small); padding: 1rem; margin: .75rem 0 0; font-size: var(--step--1); line-height: 1.5; }
