@@ -118,7 +118,8 @@ window.EPISODES = [
         action: "A drawer is crammed with several items tangled together. A teal robot untangles them and places each item into its own small drawer, one per drawer, in a neat row.",
         labels: [[0, "Many values crammed into one cell: not 1NF"], [3.5, "Pull the repeating group apart"], [6, "One value per drawer"], [8, "Every cell is atomic: First Normal Form"]] },
       { title: "2NF: belong to the whole key", takeaway: "If a column depends on only part of a composite key (StudentName on StudentID), split it into its own table.",
-        action: "A key made of two halves glued together, one teal and one orange. Some boxes are tied to both halves; one box is tied only to the teal half. The teal robot unties that box and carries it to a new, separate shelf." },
+        action: "A key made of two halves glued together, one teal and one orange. Some boxes are tied to both halves; one box is tied only to the teal half. The teal robot unties that box and carries it to a new, separate shelf.",
+        labels: [[0, "A composite key: two halves working together"], [3, "One box hangs from only half the key: a partial dependency"], [5.5, "Move it to its own table"], [8, "Everything left depends on the whole key: 2NF"]] },
       { title: "3NF: no gossip through a middleman", takeaway: "EmployeeID → DepartmentID → DepartmentName is transitive. Move DepartmentName into a Department table.",
         action: "Three robots stand in a line passing a small envelope from the first to the second to the third. A new shelf appears and the third robot steps out of the line to stand beside it, so the envelope only travels one step." }
     ],
