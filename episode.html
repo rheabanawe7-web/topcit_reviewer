@@ -17,7 +17,7 @@
     <nav aria-label="Episode sections" id="ep-nav">
       <a href="#watch">Watch</a>
       <a href="#play" data-needs="simulator">Play</a>
-      <a href="#prove">Prove</a>
+      <a href="#practice">Practice</a>
     </nav>
   </header>
 
@@ -27,8 +27,17 @@
     <section id="watch" class="block" aria-labelledby="watch-h">
       <h2 id="watch-h">Watch</h2>
       <div class="watch">
-        <ol class="scene-index" id="scene-index" aria-label="Scenes"></ol>
+        <nav class="side" aria-label="Episode contents">
+          <ol class="scene-index" id="scene-index" aria-label="Scenes"></ol>
+          <h3 class="side-h">Practice</h3>
+          <ol class="scene-index" id="practice-index" aria-label="Practice">
+            <li><button type="button" id="practice-btn"><span class="si-num" aria-hidden="true">?</span><span>Questions</span></button></li>
+          </ol>
+        </nav>
         <div class="scene-stage" id="scene-stage" aria-live="polite"></div>
+        <div class="practice-panel" id="practice" hidden>
+          <div id="quiz"></div>
+        </div>
       </div>
     </section>
 
@@ -38,10 +47,6 @@
       <div id="sim"></div>
     </section>
 
-    <section id="prove" class="block" aria-labelledby="prove-h">
-      <h2 id="prove-h">Prove</h2>
-      <div id="quiz"></div>
-    </section>
   </main>
 
   <footer class="foot wrap">

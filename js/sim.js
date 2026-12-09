@@ -142,7 +142,7 @@
     const v = root.querySelector(".verdict");
     v.hidden = !last;
     v.className = "verdict " + (sc.verdict.bad ? "is-bad" : "is-good");
-    v.innerHTML = "<h3>" + sc.verdict.title + "</h3><p>Final A = " + s.db + ". Expected " + sc.expected + ". " + sc.verdict.text + "</p>";
+    v.innerHTML = "<h3>" + sc.verdict.title + "</h3><p>Final A = " + s.db + ". Expected " + sc.expected + ". " + sc.verdict.text + '</p><p class="verdict-next"><a href="#practice">Go to the practice questions</a></p>';
   }
 
   draw();
