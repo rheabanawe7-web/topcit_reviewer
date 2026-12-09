@@ -200,7 +200,8 @@ window.EPISODES = [
     summary: "SELECT, INSERT, UPDATE, WHERE and ORDER BY, plus views, stored procedures, triggers and transactions.",
     scenes: [
       { title: "WHERE is a sieve", takeaway: "WHERE keeps only the rows that match the condition. ORDER BY then lines up what survived.",
-        action: "Colored balls pour into a kitchen sieve held by the teal robot. Only the orange balls fall through into a bowl below, then they roll into a neat line from smallest to largest." },
+        action: "Colored balls pour into a kitchen sieve held by the teal robot. Only the orange balls fall through into a bowl below, then they roll into a neat line from smallest to largest.",
+        labels: [[0, "FROM: every row pours in"], [2.5, "WHERE keeps only the rows that match"], [5.5, "ORDER BY lines up what's left"], [8, "Smallest to largest: ASC, the default"]] },
       { title: "The trigger is a motion sensor", takeaway: "A trigger runs by itself when INSERT, UPDATE or DELETE happens on its table, perfect for audit logs.",
         action: "A hallway with a motion-sensor lamp. Whenever the orange robot walks past a drawer and changes something inside, the lamp flashes and a small camera beside it takes a photo automatically." },
       { title: "COMMIT or ROLLBACK", takeaway: "COMMIT makes changes permanent. ROLLBACK undoes everything since the transaction started.",
