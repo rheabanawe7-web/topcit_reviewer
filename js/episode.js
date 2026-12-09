@@ -66,12 +66,14 @@
     const unfilmed = stage.querySelector(".unfilmed");
     video.addEventListener("error", function () { video.hidden = true; unfilmed.hidden = false; }, { once: true });
     if (scene.labels) {
-      video.addEventListener("timeupdate", function () {
+      const sync = function () {
         let text = "";
         scene.labels.forEach(function (l) { if (video.currentTime >= l[0]) text = l[1]; });
         caption.textContent = text;
         caption.classList.toggle("on", !!text);
-      });
+      };
+      video.addEventListener("timeupdate", sync);
+      video.addEventListener("seeked", sync);
     }
     stage.querySelector("[data-copy]").addEventListener("click", function (e) { copy(promptFor(scene), e.target); });
     stage.querySelectorAll("[data-go]").forEach(function (b) {

@@ -32,9 +32,11 @@ window.EPISODES = [
     summary: "What a database is, the three-level architecture, keys, integrity rules, and when NoSQL wins.",
     scenes: [
       { title: "Spreadsheet chaos", takeaway: "Separate files per branch let the same customer drift into three different addresses. A DBMS keeps one integrated, shared copy.",
-        action: "Three small paper folders each hold a picture of the same customer with a different house drawn next to her. The folders argue. The navy filing cabinet arrives, gathers all three into one drawer, and a single house remains." },
+        action: "Three small paper folders each hold a picture of the same customer with a different house drawn next to her. The folders argue. The navy filing cabinet arrives, gathers all three into one drawer, and a single house remains.",
+        labels: [[0, "Separate files: same customer, three addresses"], [3.5, "The DBMS gathers them into one place"], [7, "One shared, consistent copy"]] },
       { title: "The three levels", takeaway: "External = each user's view. Conceptual = the whole database for everyone. Internal = how it sits on disk.",
-        action: "A three-storey glass building. On the top floor, several robots look through differently shaped windows. The middle floor shows one complete blueprint. The basement shows stacked storage boxes. The camera stays still while lights turn on floor by floor, top to bottom." },
+        action: "A three-storey glass building. On the top floor, several robots look through differently shaped windows. The middle floor shows one complete blueprint. The basement shows stacked storage boxes. The camera stays still while lights turn on floor by floor, top to bottom.",
+        labels: [[0, "External level: each user's own view"], [3.5, "Conceptual level: the whole database"], [7, "Internal level: how it's stored on disk"]] },
       { title: "Keys and integrity", takeaway: "A primary key can never be empty (entity integrity). A foreign key must point to a real row or be NULL (referential integrity).",
         action: "Rows are drawn as train carriages. Each carriage has a unique badge on its door. One carriage arrives with no badge and is stopped by a gate. Another carriage holds a rope tied to a carriage that does not exist; the rope falls slack and a red light blinks." }
     ],
