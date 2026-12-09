@@ -203,7 +203,8 @@ window.EPISODES = [
         action: "Colored balls pour into a kitchen sieve held by the teal robot. Only the orange balls fall through into a bowl below, then they roll into a neat line from smallest to largest.",
         labels: [[0, "FROM: every row pours in"], [2.5, "WHERE keeps only the rows that match"], [5.5, "ORDER BY lines up what's left"], [8, "Smallest to largest: ASC, the default"]] },
       { title: "The trigger is a motion sensor", takeaway: "A trigger runs by itself when INSERT, UPDATE or DELETE happens on its table, perfect for audit logs.",
-        action: "A hallway with a motion-sensor lamp. Whenever the orange robot walks past a drawer and changes something inside, the lamp flashes and a small camera beside it takes a photo automatically." },
+        action: "A hallway with a motion-sensor lamp. Whenever the orange robot walks past a drawer and changes something inside, the lamp flashes and a small camera beside it takes a photo automatically.",
+        labels: [[0, "A trigger sits on the table, waiting"], [3, "Someone changes a row (UPDATE)"], [5.5, "The event fires the trigger automatically"], [8, "The change is recorded in the audit log"]] },
       { title: "COMMIT or ROLLBACK", takeaway: "COMMIT makes changes permanent. ROLLBACK undoes everything since the transaction started.",
         action: "The teal robot carries a stack of blocks across a bridge. Halfway, the bridge cracks. Time rewinds smoothly and every block flies back to where it started, untouched." }
     ],
