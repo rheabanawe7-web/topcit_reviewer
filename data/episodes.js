@@ -297,7 +297,7 @@ window.EPISODES = [
         title: "Phantom read, the ghost row",
         takeaway: "Run the same range query twice and new rows appear, because someone inserted them in between. Only SERIALIZABLE stops phantoms.",
         action: "The teal robot counts a row of identical cards on a table, pointing at each one. It looks away for a moment. A translucent ghost-like card slides into the row. The teal robot counts again and jumps back, startled.",
-        labels: [[0, "T1 counts the rows"], [3, "T2 inserts a new row"], [5.5, "Same query, extra row: a phantom"]]
+        labels: [[0, "T1 counts the rows"], [4.5, "T2 inserts a new row"], [7, "Same query, extra row: a phantom"]]
       },
       {
         title: "Lost update, two editors",
@@ -309,13 +309,13 @@ window.EPISODES = [
         title: "Deadlock in the hallway",
         takeaway: "T1 holds A and waits for B; T2 holds B and waits for A. Neither moves. The DBMS detects the cycle and aborts one victim, or you avoid it with a fixed lock order or timeouts.",
         action: "A narrow hallway. The teal robot holds a red box and reaches for a blue box behind the orange robot. The orange robot holds the blue box and reaches for the red one. Both stop and tap their feet. A referee robot walks in, gently takes the orange robot's box and sends it back to the start.",
-        labels: [[0, "T1 holds A, wants B"], [2, "T2 holds B, wants A"], [4, "Nobody can move: deadlock"], [6, "The DBMS aborts a victim"]]
+        labels: [[0, "T1 holds A, wants B"], [2, "T2 holds B, wants A"], [4, "Nobody can move: deadlock"], [5.5, "The DBMS aborts a victim"]]
       },
       {
         title: "Backups, the photo albums",
         takeaway: "Full: everything. Differential: everything since the last full. Incremental: everything since the last backup of any kind. Restore = latest full, then latest differential, then the logs.",
         action: "A shelf of photo albums. A thick album is placed first. Next to it, a medium album that grows a little thicker each day. Separately, a row of thin booklets is added one per day. A robot rebuilds a scrapbook using the thick album, then only the newest medium album.",
-        labels: [[0, "Full backup (Sunday)"], [2.5, "Differential: changes since the full"], [5, "Incremental: changes since any backup"], [7, "Restore: full, then latest differential"]]
+        labels: [[0, "Full backup (Sunday)"], [2, "Differential: changes since the full"], [4, "Incremental: changes since any backup"], [6, "Restore: full, then latest differential"]]
       },
       {
         title: "Write the diary first (WAL)",
