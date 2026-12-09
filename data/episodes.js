@@ -206,7 +206,8 @@ window.EPISODES = [
         action: "A hallway with a motion-sensor lamp. Whenever the orange robot walks past a drawer and changes something inside, the lamp flashes and a small camera beside it takes a photo automatically.",
         labels: [[0, "A trigger sits on the table, waiting"], [3, "Someone changes a row (UPDATE)"], [5.5, "The event fires the trigger automatically"], [8, "The change is recorded in the audit log"]] },
       { title: "COMMIT or ROLLBACK", takeaway: "COMMIT makes changes permanent. ROLLBACK undoes everything since the transaction started.",
-        action: "The teal robot carries a stack of blocks across a bridge. Halfway, the bridge cracks. Time rewinds smoothly and every block flies back to where it started, untouched." }
+        action: "The teal robot carries a stack of blocks across a bridge. Halfway, the bridge cracks. Time rewinds smoothly and every block flies back to where it started, untouched.",
+        labels: [[0, "START TRANSACTION: carry all the changes together"], [3, "Something fails halfway through"], [5.5, "ROLLBACK: every change is undone"], [8, "Back to the state before the transaction began"]] }
     ],
     questions: [
       { type: "MC", q: "Which SQL command is used to retrieve data from a database table?",
