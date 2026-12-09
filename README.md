@@ -9,6 +9,9 @@ A static website with no build step: plain HTML, CSS and JavaScript. Vercel depl
 | `index.html` | Home page with the episode list |
 | `episode.html` | One page that shows any episode (`episode.html?id=2-4`) |
 | `data/episodes.js` | Scenes, takeaways, Gemini prompts and questions |
+| `data/exam.js` | The 20-item TOPCIT mock exam (`exam.html`) |
+| `js/sim*.js` | The simulators, one per episode, shown under Practice in the sidebar |
+| `vendor/sqljs/` | SQLite compiled for the browser (sql.js, MIT licence), used by the 2.3 SQL sandbox |
 | `data/notes.js` | Study notes under each scene: explanation, example, table, key terms, exam trap |
 | `media/2-4/scene-01.mp4` … | The Gemini clips. File names must match the scene number |
 | `css/style.css` | All styling |
