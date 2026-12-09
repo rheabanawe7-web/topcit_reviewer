@@ -38,7 +38,8 @@ window.EPISODES = [
         action: "A three-storey glass building. On the top floor, several robots look through differently shaped windows. The middle floor shows one complete blueprint. The basement shows stacked storage boxes. The camera stays still while lights turn on floor by floor, top to bottom.",
         labels: [[0, "External level: each user's own view"], [3.5, "Conceptual level: the whole database"], [7, "Internal level: how it's stored on disk"]] },
       { title: "Keys and integrity", takeaway: "A primary key can never be empty (entity integrity). A foreign key must point to a real row or be NULL (referential integrity).",
-        action: "Rows are drawn as train carriages. Each carriage has a unique badge on its door. One carriage arrives with no badge and is stopped by a gate. Another carriage holds a rope tied to a carriage that does not exist; the rope falls slack and a red light blinks." }
+        action: "Rows are drawn as train carriages. Each carriage has a unique badge on its door. One carriage arrives with no badge and is stopped by a gate. Another carriage holds a rope tied to a carriage that does not exist; the rope falls slack and a red light blinks.",
+        labels: [[0, "Each row carries a unique badge: its primary key"], [3, "A link to a row that doesn't exist breaks referential integrity"], [6, "The DBMS stops the invalid row"], [8, "Only valid rows make it into the database"]] }
     ],
     questions: [
       { type: "MC", q: "Which is NOT a defining characteristic of a database?",
