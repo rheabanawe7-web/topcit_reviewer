@@ -303,7 +303,7 @@ window.EPISODES = [
         title: "Lost update, two editors",
         takeaway: "Both read 100. T1 writes 150, then T2 writes 70 from its stale copy. T1's work vanishes. Fix it with an exclusive lock.",
         action: "Teal and orange robots each copy the drawing on a whiteboard onto their own small notepad. The teal robot adds a star to the whiteboard. Then the orange robot wipes the whiteboard and redraws it from its own notepad, and the star disappears. The teal robot looks at the board in disbelief.",
-        labels: [[0, "Both read A = 100"], [3, "T1 writes 150"], [5, "T2 writes 70 from its old copy"], [7, "T1's +50 is lost"]]
+        labels: [[0, "Both read A = 100"], [2.5, "T1 writes 150"], [4.5, "T2 writes 70 from its old copy"], [7, "T1's +50 is lost: a lost update"]]
       },
       {
         title: "Deadlock in the hallway",
