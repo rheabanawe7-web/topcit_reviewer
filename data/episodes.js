@@ -321,13 +321,13 @@ window.EPISODES = [
         title: "Write the diary first (WAL)",
         takeaway: "Write-ahead logging: the log record reaches stable storage before the data page does. After a crash, REDO committed work and UNDO uncommitted work.",
         action: "The teal robot writes a line in a small diary, locks the diary in a safe, and only then moves a block onto a shelf. The lights go out. When they come back, the robot reads the diary and puts back the blocks that were finished, while removing a half-placed block.",
-        labels: [[0, "Log first, data second"], [3.5, "Crash"], [5, "REDO committed, UNDO uncommitted"]]
+        labels: [[0, "Write the log record first"], [2.5, "Only then change the data"], [4.5, "Crash"], [6.5, "Read the log: REDO committed, UNDO uncommitted"]]
       },
       {
         title: "RPO and RTO",
         takeaway: "RPO: how much data (measured in time) you can afford to lose. RTO: how long you can afford to be down.",
         action: "A large clock face behind the filing cabinet. A storm cloud strikes. The clock hand swings backward a small distance, then the hand jumps forward while a robot rushes to restart the cabinet, and the drawer glows again.",
-        labels: [[0, "Disaster"], [2.5, "RPO: how far back you lose data"], [5, "RTO: how long until you're back up"]]
+        labels: [[0, "Normal operation"], [2.5, "Disaster strikes"], [4.5, "RPO: how much data you can afford to lose"], [7, "RTO: how long until you're back up"]]
       }
     ],
     questions: [
