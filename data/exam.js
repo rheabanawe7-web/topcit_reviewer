@@ -134,8 +134,7 @@ window.EXAM = {
         "Judges the actual cost of the work against the value of the work completed; calculated by dividing earned value by actual cost.",
         "Judges actual progress against planned progress; calculated by dividing earned value by planned value."
       ], answer: 2,
-      why: "CPI = EV ÷ AC. The first choice is schedule variance (EV − PV), the second is cost variance (EV − AC), and the fourth is the schedule performance index (SPI = EV ÷ PV).",
-      flag: "The original answer key marks choice 4, but choice 4 describes SPI. Check this item with your professor." },
+      why: "CPI = EV ÷ AC. The first choice is schedule variance (EV − PV), the second is cost variance (EV − AC), and the fourth is the schedule performance index (SPI = EV ÷ PV). Quick rule: indexes divide, variances subtract; anything over AC is about cost, anything over PV is about schedule." },
 
     { area: "comm", type: "BLANKS",
       q: "Quality cost spent to prevent defects from the very beginning is called Ⓐ. Quality cost spent to test and inspect products, parts and purchased materials is called Ⓑ. The cost incurred when quality control fails is the cost of failure, made up of internal and external failure cost.",
