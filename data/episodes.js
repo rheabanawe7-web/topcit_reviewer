@@ -404,11 +404,14 @@ window.EPISODES = [
     summary: "Supervised, unsupervised and reinforcement learning, overfitting, bias, ETL, OLAP and data mining.",
     scenes: [
       { title: "Three ways to learn", takeaway: "Supervised: labeled examples. Unsupervised: find groups with no labels. Reinforcement: rewards and penalties.",
-        action: "Three small rooms side by side. In the first, a teacher robot holds up picture cards with answers on the back. In the second, a robot sorts a pile of mixed shapes into groups with no help. In the third, a robot walks a maze and gets a glowing star at the exit." },
+        action: "Three small rooms side by side. In the first, a teacher robot holds up picture cards with answers on the back. In the second, a robot sorts a pile of mixed shapes into groups with no help. In the third, a robot walks a maze and gets a glowing star at the exit.",
+        labels: [[0, "Supervised: learn from labeled examples"], [3.5, "Unsupervised: find groups with no labels"], [6.5, "Reinforcement: learn from rewards"]] },
       { title: "Overfitting", takeaway: "Memorizing the training data perfectly but failing on new data is overfitting.",
-        action: "A robot memorizes the exact path through one maze, step by step. A new maze appears with a slightly different layout. The robot walks the old path and bumps into a wall." },
+        action: "A robot memorizes the exact path through one maze, step by step. A new maze appears with a slightly different layout. The robot walks the old path and bumps into a wall.",
+        labels: [[0, "The robot memorizes one exact path"], [3.5, "New data: the maze is different"], [5.5, "The memorized path fails: overfitting"], [8, "Learn the pattern, not the exact answers"]] },
       { title: "OLAP on a cube", takeaway: "Roll-up: zoom out (quarters to a year). Drill-down: zoom in (quarters to months). Slice: fix one value (only Q2). Dice: pick a sub-cube.",
-        action: "A big glowing cube made of smaller blocks. The cube merges into one big block, then splits back into many tiny blocks, then a single thin slice slides out of it, then a smaller cube is lifted out of a corner." }
+        action: "A big glowing cube made of smaller blocks. The cube merges into one big block, then splits back into many tiny blocks, then a single thin slice slides out of it, then a smaller cube is lifted out of a corner.",
+        labels: [[0, "A data cube: measures across several dimensions"], [2.5, "Roll-up: merge into bigger totals"], [4.5, "Drill-down: break into finer detail"], [6.5, "Slice and dice: cut out part of the cube"]] }
     ],
     questions: [
       { type: "MC", q: "Which type of machine learning trains on labeled input-output pairs?",
